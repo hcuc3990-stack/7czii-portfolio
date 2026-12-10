@@ -1,8 +1,7 @@
 const featured = [
-  ["FlameThrower.mp4", "Flamethrower"], ["Blackhole.mp4", "Black Hole"],
-  ["Demon Aura.mp4", "Demon Aura"], ["Angel Aura.mp4", "Angel Aura"],
-  ["HackerLord Aura.mp4", "HackerLord Aura"], ["PunchVFX.mp4", "Punch VFX"],
-  ["Small Flame.mp4", "Small Flame"]
+  ["Phase Bloom.mp4", { title: "Phase Bloom", cover: "phase-bloom.jpg", notes: "Orbiting trails and a sweeping charge halo." }],
+  ["Solar Fracture.mp4", { title: "Solar Fracture", cover: "solar-fracture.jpg", notes: "A ground fissure that charges, then throws out sparks and shockwaves." }],
+  ["Abyss Gate.mp4", { title: "Abyss Gate", cover: "abyss-gate.jpg", notes: "A pulsing gravity lens with concentric rings and spiraling debris." }]
 ];
 const labels = new Map(featured);
 const gallery = document.querySelector("#vfx-grid");
@@ -12,16 +11,23 @@ function showVideos(files) {
   const known = featured.map(([file]) => file).filter(file => files.includes(file));
   const additional = files.filter(file => !labels.has(file));
   gallery.replaceChildren(...[...known, ...additional].map(file => {
-    const title = labels.get(file) || titleFromFile(file);
+    const details = labels.get(file);
+    const title = details?.title ?? titleFromFile(file);
     const card = document.createElement("figure");
     const video = document.createElement("video");
     const caption = document.createElement("figcaption");
     video.controls = true;
     video.playsInline = true;
-    video.preload = "metadata";
+    video.preload = details ? "none" : "metadata";
     video.setAttribute("aria-label", title);
-    video.src = `vfx/${encodeURIComponent(file)}#t=0.25`;
+    video.src = `vfx/${encodeURIComponent(file)}${details ? "" : "#t=0.25"}`;
     caption.textContent = title;
+    if (details) {
+      video.poster = `media/afterlight/${details.cover}`;
+      const notes = document.createElement("span");
+      notes.textContent = details.notes;
+      caption.append(notes);
+    }
     card.append(video, caption);
     return card;
   }));
