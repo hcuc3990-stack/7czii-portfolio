@@ -45,7 +45,6 @@ section[id]{scroll-margin-top:24px}
 .tile-name{font:750 1.2rem/1.1 var(--display);letter-spacing:-.025em}
 .tile-note{font:.81rem/1.15 var(--mono);color:var(--muted);text-align:right}
 .tile:hover .tile-name{color:var(--accent)}
-.credit{margin-top:13px;font:.82rem var(--mono);color:var(--muted)}
 .footer{border-top:1px solid var(--line);min-height:107px;display:flex;align-items:center;justify-content:space-between;gap:15px}
 dialog{width:min(880px,calc(100% - 36px));padding:0;background:#171a18;color:var(--text);border:1px solid #59605a;max-height:calc(100dvh - 26px)}
 dialog::backdrop{background:#070807de}
