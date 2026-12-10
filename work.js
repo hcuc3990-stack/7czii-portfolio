@@ -11,7 +11,11 @@ const viewer = document.querySelector("#viewer");
 const image = document.querySelector("#viewer-image");
 const info = document.querySelector("#viewer-info");
 const controls = document.querySelector("#viewer-actions");
+const scene = document.querySelector("#viewer-scene");
+const status = document.querySelector("#viewer-status");
 let opener;
+let activeModel;
+let modelViewerModule;
 
 function element(tag, className, content) {
   const node = document.createElement(tag);
@@ -46,22 +50,75 @@ function action(label, pressed, run) {
   return button;
 }
 
+function stopModel() {
+  activeModel = null;
+  scene.replaceChildren();
+  status.hidden = true;
+}
+
+async function showModel(work) {
+  const model = element("model-viewer");
+  model.setAttribute("alt", `Interactive 3D model of ${work.name}`);
+  model.setAttribute("camera-controls", "");
+  model.setAttribute("camera-orbit", "36deg 68deg 91%");
+  model.setAttribute("zoom-sensitivity", "0.65");
+  model.setAttribute("touch-action", "none");
+  model.setAttribute("interaction-prompt", "none");
+  model.setAttribute("shadow-intensity", "0.9");
+  model.setAttribute("exposure", "1.1");
+  model.setAttribute("poster", `media/${work.file}.jpg`);
+  activeModel = model;
+  status.textContent = "Loading 3D model…";
+  status.hidden = false;
+
+  const fallback = () => {
+    if (activeModel !== model) return;
+    scene.replaceChildren();
+    image.hidden = false;
+    status.textContent = "3D preview unavailable. Showing the render.";
+    status.hidden = false;
+  };
+  try {
+    modelViewerModule ??= import("./vendor/model-viewer-4.4.0.min.js");
+    await modelViewerModule;
+    if (activeModel !== model) return;
+    model.addEventListener("load", () => {
+      if (activeModel !== model) return;
+      status.textContent = matchMedia("(pointer: coarse)").matches
+        ? "Drag to rotate · Pinch to zoom"
+        : "Drag to rotate · Scroll to zoom";
+    });
+    model.addEventListener("error", fallback);
+    model.setAttribute("src", `media/${work.file}.glb`);
+    scene.replaceChildren(model);
+    image.hidden = true;
+  } catch {
+    fallback();
+  }
+}
+
 function openWork(work, trigger) {
   opener = trigger;
   controls.replaceChildren();
   document.querySelector("#viewer-type").textContent = "Abyssal Salvage";
   document.querySelector("#viewer-title").textContent = work.name;
   info.textContent = work.info;
-  const setView = (topology) => {
-      image.src = `media/${work.file}${topology ? "-Topology" : ""}.jpg`;
-      image.alt = `${work.name} ${topology ? "mesh topology" : "color render"}`;
-      render.setAttribute("aria-pressed", String(!topology));
-      wire.setAttribute("aria-pressed", String(topology));
-    };
-  const render = action("Render", true, () => setView(false));
-  const wire = action("Topology", false, () => setView(true));
-  setView(false);
+  const setView = (view) => {
+    if (view === "3d" && activeModel) return;
+    stopModel();
+    image.src = `media/${work.file}${view === "topology" ? "-Topology" : ""}.jpg`;
+    image.alt = `${work.name} ${view === "topology" ? "mesh topology" : "color render"}`;
+    image.hidden = false;
+    for (const [name, button] of buttons) button.setAttribute("aria-pressed", String(name === view));
+    if (view === "3d") showModel(work);
+  };
+  const buttons = [
+    ["3d", action("3D view", true, () => setView("3d"))],
+    ["render", action("Render", false, () => setView("render"))],
+    ["topology", action("Topology", false, () => setView("topology"))]
+  ];
   viewer.showModal();
+  setView("3d");
 }
 
 document.querySelector("#model-grid").append(...models.map(card));
@@ -74,6 +131,7 @@ viewer.addEventListener("click", (event) => {
   if (event.target === viewer) viewer.close();
 });
 viewer.addEventListener("close", () => {
+  stopModel();
   image.removeAttribute("src");
   opener?.focus();
 });

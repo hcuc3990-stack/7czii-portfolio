@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#111313">
   <title>7czii — 3D &amp; VFX</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="work.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3d">
+  <script src="work.js?v=3d" defer></script>
   <script src="vfx.js" defer></script>
 </head>
 <body id="top">
@@ -33,7 +33,7 @@
     <section class="project wrap" id="models" aria-labelledby="models-title">
       <div class="section-head">
         <div><p class="label"><span class="dash"></span> 3D asset collection</p><h2 id="models-title">Abyssal Salvage</h2></div>
-        <p>Deep-sea machinery built in Blender for Roblox. Open each asset for alternate views and mesh details.</p>
+        <p>Deep-sea machinery built in Blender for Roblox. Open a model to rotate it, zoom in or inspect its topology.</p>
       </div>
       <div class="model-grid" id="model-grid"></div>
       <p class="credit">3D collection created with Codex in Blender.</p>
@@ -58,7 +58,11 @@
         <div><p class="label" id="viewer-type"></p><h2 id="viewer-title"></h2></div>
         <button class="close" type="button" autofocus aria-label="Close preview">×</button>
       </div>
-      <div class="dialog-media"><img id="viewer-image" alt=""></div>
+      <div class="dialog-media">
+        <img id="viewer-image" alt="">
+        <div id="viewer-scene"></div>
+        <p id="viewer-status" role="status" hidden></p>
+      </div>
       <div class="dialog-bottom">
         <p id="viewer-info"></p><div class="viewer-actions" id="viewer-actions"></div>
       </div>
