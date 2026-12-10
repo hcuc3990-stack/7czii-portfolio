@@ -27,8 +27,7 @@ function showVideos(files) {
   }));
 }
 
-function showImages(files) {
-  const entries = files.filter(file => typeof file === "string" && /^[^/\\]+\.(?:png|jpe?g|webp)$/i.test(file));
+function showImages(entries) {
   if (!entries.length) return;
   document.querySelector("#additional").hidden = false;
   document.querySelector("#additional-grid").append(...entries.map(file => {
@@ -58,7 +57,8 @@ fetch("vfx-index.json")
     if (!Array.isArray(index?.files)) return;
     const files = index.files.filter(file => typeof file === "string" && /^[^/\\]+\.mp4$/.test(file));
     if (files.length !== featured.length || files.some(file => !labels.has(file))) showVideos(files);
-    if (Array.isArray(index.images)) showImages(index.images);
+    const images = (index.images ?? []).filter(file => typeof file === "string" && /^[^/\\]+\.(?:png|jpe?g|webp)$/i.test(file));
+    showImages(showUploadedModels(index.models ?? [], images));
     const repository = index.repository;
     if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(repository)) return;
     const editor = document.querySelector("#editor");

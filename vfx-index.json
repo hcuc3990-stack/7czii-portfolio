@@ -21,13 +21,27 @@ layout: null
     {%- assign emitted = false -%}
     {%- for image in media -%}
       {%- assign prefix = image.path | slice: 0, 6 -%}
+      {%- assign relative = image.path | remove_first: "/work/" -%}
       {%- assign ext = image.extname | downcase -%}
-      {%- if prefix == "/work/" -%}
+      {%- if prefix == "/work/" and relative == image.name -%}
         {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" -%}
           {%- if emitted -%},{%- endif -%}
           {{ image.name | jsonify }}
           {%- assign emitted = true -%}
         {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ],
+  "models": [
+    {%- assign emitted = false -%}
+    {%- for model in media -%}
+      {%- assign prefix = model.path | slice: 0, 6 -%}
+      {%- assign relative = model.path | remove_first: "/work/" -%}
+      {%- assign ext = model.extname | downcase -%}
+      {%- if prefix == "/work/" and relative == model.name and ext == ".glb" -%}
+        {%- if emitted -%},{%- endif -%}
+        {{ model.name | jsonify }}
+        {%- assign emitted = true -%}
       {%- endif -%}
     {%- endfor -%}
   ]
