@@ -1,7 +1,6 @@
 const featured = [
-  ["Phase Bloom.mp4", { title: "Phase Bloom", cover: "phase-bloom.jpg", notes: "Orbiting trails and a sweeping charge halo." }],
-  ["Solar Fracture.mp4", { title: "Solar Fracture", cover: "solar-fracture.jpg", notes: "A ground fissure that charges, then throws out sparks and shockwaves." }],
-  ["Abyss Gate.mp4", { title: "Abyss Gate", cover: "abyss-gate.jpg", notes: "A pulsing gravity lens with concentric rings and spiraling debris." }]
+  ["Wraith Aura.mp4", { title: "Wraith Aura", cover: "wraith.jpg", notes: "Spectral wings, a floating halo and a slow-turning floor aura." }],
+  ["Redshift.mp4", { title: "Redshift", cover: "redshift.jpg", notes: "A black hole with a burning accretion disk and twin plasma jets." }]
 ];
 const labels = new Map(featured);
 const gallery = document.querySelector("#vfx-grid");
@@ -23,7 +22,7 @@ function showVideos(files) {
     video.src = `vfx/${encodeURIComponent(file)}${details ? "" : "#t=0.25"}`;
     caption.textContent = title;
     if (details) {
-      video.poster = `media/afterlight/${details.cover}`;
+      video.poster = `media/nightfall/${details.cover}`;
       const notes = document.createElement("span");
       notes.textContent = details.notes;
       caption.append(notes);
