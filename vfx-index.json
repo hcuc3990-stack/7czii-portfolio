@@ -1,0 +1,34 @@
+---
+layout: null
+---
+{
+  "repository": {{ site.github.repository_url | jsonify }},
+  "branch": {{ site.github.source.branch | jsonify }},
+  "files": [
+    {%- assign videos = site.static_files | where: "extname", ".mp4" | sort_natural: "name" -%}
+    {%- assign emitted = false -%}
+    {%- for video in videos -%}
+      {%- assign prefix = video.path | slice: 0, 5 -%}
+      {%- if prefix == "/vfx/" -%}
+        {%- if emitted -%},{%- endif -%}
+        {{ video.name | jsonify }}
+        {%- assign emitted = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ],
+  "images": [
+    {%- assign media = site.static_files | sort_natural: "name" -%}
+    {%- assign emitted = false -%}
+    {%- for image in media -%}
+      {%- assign prefix = image.path | slice: 0, 6 -%}
+      {%- assign ext = image.extname | downcase -%}
+      {%- if prefix == "/work/" -%}
+        {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" -%}
+          {%- if emitted -%},{%- endif -%}
+          {{ image.name | jsonify }}
+          {%- assign emitted = true -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ]
+}

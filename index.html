@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="7czii portfolio. Stylized 3D assets, auras and combat VFX.">
+  <meta name="theme-color" content="#111313">
+  <title>7czii — 3D &amp; VFX</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="work.js" defer></script>
+  <script src="vfx.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="mast wrap">
+    <a class="brand" href="#top"><img src="mark.svg" width="27" height="27" alt="">7czii</a>
+    <nav aria-label="Portfolio"><a href="#models">3D Assets</a><a href="#vfx">VFX</a></nav>
+  </header>
+  <main id="work">
+    <section class="hero wrap" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <p class="label"><span class="dash"></span> Game art portfolio</p>
+        <h1 id="main-title">3D &amp; VFX<span>.</span></h1>
+        <p class="lede">Stylized game assets, combat effects and auras.</p>
+        <div class="hero-actions"><a class="cta" href="#models">View 3D assets</a><a class="under" href="#vfx">Watch VFX</a></div>
+      </div>
+      <figure class="hero-art">
+        <button type="button" class="hero-open" data-work="pinch" aria-label="Open PINCH salvage walker"><img src="media/01-Pinch.jpg" width="1600" height="1235" alt="Turquoise and orange six-legged salvage robot on a dark turntable" fetchpriority="high"></button>
+        <figcaption><span>PINCH / SALVAGE WALKER</span><span>BLENDER</span></figcaption>
+      </figure>
+    </section>
+    <section class="project wrap" id="models" aria-labelledby="models-title">
+      <div class="section-head">
+        <div><p class="label"><span class="dash"></span> 3D asset collection</p><h2 id="models-title">Abyssal Salvage</h2></div>
+        <p>Deep-sea machinery built in Blender for Roblox. Open each asset for alternate views and mesh details.</p>
+      </div>
+      <div class="model-grid" id="model-grid"></div>
+      <p class="credit">3D collection created with Codex in Blender.</p>
+      <div class="additional" id="additional" hidden>
+        <h3>More 3D work</h3>
+        <div class="model-grid" id="additional-grid"></div>
+      </div>
+    </section>
+    <section class="vfx-section" id="vfx" aria-labelledby="vfx-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="label"><span class="dash"></span> 7czii / VFX</p><h2 id="vfx-title">Effects reel</h2></div>
+        </div>
+        <div class="vfx-grid" id="vfx-grid"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#top"><img src="mark.svg" width="24" height="24" alt="">7czii</a><div class="footer-links"><a class="under" id="editor" hidden>Add VFX</a><a class="under" id="image-editor" hidden>Add 3D work</a><a class="under" href="#top">Back to top</a></div></footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-body">
+      <div class="dialog-top">
+        <div><p class="label" id="viewer-type"></p><h2 id="viewer-title"></h2></div>
+        <button class="close" type="button" autofocus aria-label="Close preview">×</button>
+      </div>
+      <div class="dialog-media"><img id="viewer-image" alt=""></div>
+      <div class="dialog-bottom">
+        <p id="viewer-info"></p><div class="viewer-actions" id="viewer-actions"></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
